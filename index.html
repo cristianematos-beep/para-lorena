@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para a Lorena ❤️</title>
+    <style>
+        /* CSS: Define o visual do site */
+        body {
+            background-color: #ffe6e6; /* Rosa claro */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            z-index: 10;
+        }
+
+        h1 {
+            color: #d63384;
+            margin-bottom: 30px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 18px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        #btnSim {
+            background-color: #ff4d6d;
+            color: white;
+        }
+
+        #btnNao {
+            background-color: #6c757d;
+            color: white;
+            position: relative;
+        }
+
+        /* Animação dos corações */
+        .heart {
+            position: fixed;
+            top: -10px;
+            color: #ff4d6d;
+            font-size: 20px;
+            animation: fall linear forwards;
+            z-index: 1;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Hi Lorena, quer namorar comigo?</h1>
+        <div class="buttons">
+            <button id="btnSim" onclick="aceitou()">Sim!</button>
+            <button id="btnNao" onmouseover="fuga()">Não</button>
+        </div>
+    </div>
+
+    <script>
+        // JavaScript: Lógica de interatividade
+
+        // Função para o botão "Não" fugir
+        function fuga() {
+            const btnNao = document.getElementById('btnNao');
+            // Gera posições aleatórias na tela
+            const x = Math.random() * (window.innerWidth - btnNao.offsetWidth);
+            const y = Math.random() * (window.innerHeight - btnNao.offsetHeight);
+            
+            btnNao.style.position = 'absolute';
+            btnNao.style.left = x + 'px';
+            btnNao.style.top = y + 'px';
+        }
+
+        // Função para quando ela clicar no "Sim"
+        function aceitou() {
+            alert("Sabia que dirias que sim! ❤️");
+            // Aqui podes redirecionar para uma foto vossa ou música
+            // window.location.href = "sua_musica_no_youtube";
+        }
+
+        // Criar corações a cair continuamente
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 2 + 3 + 's';
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }
+
+        setInterval(createHeart, 300);
+    </script>
+</body>
+</html>
